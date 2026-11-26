@@ -195,7 +195,8 @@ export const products: Product[] = [
     photo: photo('nocturne', 1024, 683, 'Hamburguesa Nocturne con aros de cebolla, tocino, queso cheddar fundido, mermelada de mora y salsa de trufa'),
     art: 'burger',
     spicy: true,
-    published: true,
+    published: false,
+    pending: 'Edición especial de Halloween, retirada del menú. Para volver a ofrecerla, cambiar `published` a true.',
   },
   {
     id: 'spicy-crunch-burger',
@@ -279,7 +280,7 @@ export interface Teaser {
   text: string;
 }
 
-// Sin tarjetas censuradas por ahora: la insignia secreta ya es la Nocturne, publicada arriba.
+// Sin tarjetas censuradas por ahora: la insignia secreta se reveló como la Nocturne (edición de Halloween).
 export const teasers: Teaser[] = [];
 
 /** Une los ingredientes como en el menú impreso: "a, b, c y d". */

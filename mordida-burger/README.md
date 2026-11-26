@@ -70,7 +70,8 @@ Las fotos viven en `public/img/products/` en WebP, en dos tamaños (`nombre.webp
 | Archivo | Dónde se usa |
 | --- | --- |
 | `portada` | Foto de la portada (tres hamburguesas, la Hawaiana al centro) |
-| `bacon-paradise`, `hawaiana`, `spicy`, `nocturne` | Tarjeta y ficha de cada producto |
+| `bacon-paradise`, `hawaiana`, `spicy` | Tarjeta y ficha de cada producto |
+| `nocturne` | Nocturne, edición de Halloween: retirada del menú (`published: false`), la foto se conserva |
 | `nosotros-1` | Franja ancha de la sección Nosotros (Hawaiana y Spicy) |
 | `nosotros-2` | Foto junto al texto de Nosotros |
 
