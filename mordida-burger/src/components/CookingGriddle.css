@@ -1,0 +1,126 @@
+.griddle {
+  flex: none;
+  width: auto;
+  height: 54px;
+  overflow: visible;
+}
+
+.griddle * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.griddle__puff {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: griddle-steam 1.6s ease-in infinite;
+}
+
+.griddle__puff:nth-child(2) {
+  animation-delay: 0.53s;
+}
+
+.griddle__puff:nth-child(3) {
+  animation-delay: 1.06s;
+}
+
+/* La carne descansa, salta, da la vuelta y vuelve a la plancha */
+.griddle__patty {
+  animation: griddle-flip 3.2s cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+}
+
+.griddle__patty rect {
+  fill: var(--violet-700);
+  stroke: var(--cream);
+  stroke-width: 2;
+}
+
+.griddle__patty path {
+  stroke: var(--violet-300);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.griddle__sizzle circle {
+  fill: var(--cream);
+  opacity: 0;
+  animation: griddle-pop 0.8s ease-out infinite;
+}
+
+.griddle__sizzle circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.griddle__sizzle circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.griddle__sizzle circle:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.griddle__plate {
+  fill: var(--violet-300);
+  stroke: var(--cream);
+  stroke-width: 1.5;
+}
+
+.griddle__handle {
+  stroke: var(--violet-300);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+@keyframes griddle-flip {
+  0%,
+  52% {
+    transform: none;
+  }
+  68% {
+    transform: translateY(-17px) rotate(180deg);
+  }
+  82%,
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+@keyframes griddle-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes griddle-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-2px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6) translateY(-5px);
+  }
+}
+
+/* Con movimiento reducido: la carne quieta en la plancha y el vapor visible */
+@media (prefers-reduced-motion: reduce) {
+  .griddle__puff {
+    animation: none;
+    opacity: 0.8;
+  }
+}

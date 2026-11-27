@@ -1,5 +1,6 @@
 import { useOpenStatus } from '../hooks/useOpenStatus';
 import { asset } from '../lib/asset';
+import { CookingGriddle } from './CookingGriddle';
 import { ArrowDownIcon } from './Icons';
 import './Hero.css';
 
@@ -30,6 +31,12 @@ export function Hero() {
         <h1 id="hero-title" className="hero__title">
           <span className="hero__title-top">Hoy no</span> <span className="hero__title-main">cocinas</span>
         </h1>
+        <p className="hero__cook">
+          <CookingGriddle />
+          <span className="hero__cook-text">
+            Nosotros <b>sí.</b>
+          </span>
+        </p>
         <p className="hero__lead">Descubre nuestras hamburguesas clásicas y especialidades.</p>
         <div className="hero__actions">
           <a className="btn" href="#menu">
