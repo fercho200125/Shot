@@ -148,8 +148,12 @@
   text-wrap: balance;
 }
 
+.hero__title-top {
+  display: block;
+}
+
 /* "cocinas" en lavanda, tono armónico con el violeta de marca */
-.hero__title span {
+.hero__title-main {
   display: block;
   color: var(--violet-200);
   text-shadow: 0 0 48px rgb(180 138 214 / 0.35);
@@ -216,7 +220,8 @@
     mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
   }
 
-  .hero__title span {
+  .hero__title-top,
+  .hero__title-main {
     display: inline;
   }
 
@@ -251,7 +256,69 @@
     flex: 1;
   }
 
-  .hero__title span {
-    display: block;
+  .hero__lead {
+    display: none;
+  }
+
+  /* Celular: el título es un cartel crema inclinado con el damero de la marca */
+  .hero__title {
+    position: relative;
+    width: max-content;
+    max-width: 100%;
+    margin: 10px 0 0;
+    padding: 14px 22px 30px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--cream);
+    box-shadow: 0 8px 0 var(--violet-300), 0 26px 40px -18px rgb(0 0 0 / 0.9);
+    transform: rotate(-2deg);
+    font-family: var(--font-sign);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: none;
+  }
+
+  .hero__title::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 12px;
+    background-color: var(--cream);
+    background-image: conic-gradient(var(--violet) 25%, transparent 0 50%, var(--violet) 0 75%, transparent 0);
+    background-size: 12px 12px;
+  }
+
+  .hero__title-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 4px;
+    font-size: clamp(22px, 5.6vw, 36px);
+    line-height: 1;
+    letter-spacing: 0.14em;
+    color: var(--violet);
+  }
+
+  .hero__title-top::before,
+  .hero__title-top::after {
+    content: '';
+    width: clamp(22px, 7vw, 40px);
+    height: 4px;
+    border-radius: 4px;
+    background: var(--violet-300);
+  }
+
+  .hero__title-main {
+    font-size: clamp(56px, 14.4vw, 116px);
+    line-height: 0.9;
+    color: var(--violet);
+    text-shadow: 4px 4px 0 var(--violet-300);
+  }
+
+  .hero__actions {
+    margin-top: 30px;
   }
 }

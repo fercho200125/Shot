@@ -28,7 +28,7 @@ export function Hero() {
         </p>
         <p className="eyebrow">Hamburguesas clásicas e insignias</p>
         <h1 id="hero-title" className="hero__title">
-          Hoy no <span>cocinas</span>
+          <span className="hero__title-top">Hoy no</span> <span className="hero__title-main">cocinas</span>
         </h1>
         <p className="hero__lead">Descubre nuestras hamburguesas clásicas y especialidades.</p>
         <div className="hero__actions">

@@ -133,6 +133,8 @@ public/img/              fotos de producto, logo e ilustraciones
 - Tipografías originales del menú (incluidas, sin servicios externos): **League Spartan** en títulos y
   **Erica One** en los grandes rótulos ("MENÚ"). En el texto se usa la fuente del sistema
   (SF Pro / Helvetica), como el Helvetica del PDF.
+- En el celular, el título de portada "Hoy no cocinas" es un cartel crema inclinado con el damero de la
+  marca, en **Lilita One** (también incluida). En computadora y tablet se mantiene el título en League Spartan.
 - El logo, los personajes (hamburguesa, papas, fantasma), el fuego de "Spicy", el damero y la retícula
   de papel salen del PDF original. Los personajes vectoriales se extrajeron sin el fondo.
 - El efecto cristal se reserva para la navegación, el carrito, la ficha de producto, las pestañas de

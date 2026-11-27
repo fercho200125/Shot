@@ -44,6 +44,8 @@
   /* Tipografía */
   --font-display: 'League Spartan', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
   --font-poster: 'Erica One', 'League Spartan', 'Arial Black', sans-serif;
+  /* Letrero de la portada en el celular */
+  --font-sign: 'Lilita One', 'League Spartan', 'Arial Black', sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   /* Forma y espacio */
