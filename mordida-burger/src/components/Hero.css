@@ -269,7 +269,9 @@
     flex: 1;
   }
 
-  .hero__lead {
+  .hero__eyebrow,
+  .hero__lead,
+  .hero__facts {
     display: none;
   }
 

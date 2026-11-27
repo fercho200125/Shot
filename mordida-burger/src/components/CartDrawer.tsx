@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { business } from '../config';
 import { useCart } from '../hooks/CartContext';
 import { useModalDialog } from '../hooks/useModalDialog';
-import { useOpenStatus } from '../hooks/useOpenStatus';
 import { asset } from '../lib/asset';
 import { formatPrice } from '../lib/money';
 import { buildOrderMessage, whatsappUrl } from '../lib/order';
@@ -41,7 +40,6 @@ async function copyText(text: string): Promise<boolean> {
 export function CartDrawer({ open, onClose, onBrowse }: Props) {
   const dialogProps = useModalDialog(open, onClose);
   const { lines, totals, dispatch } = useCart();
-  const status = useOpenStatus();
   const [step, setStep] = useState<Step>('cart');
   const [name, setName] = useState('');
   const [comments, setComments] = useState('');
@@ -152,7 +150,6 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
             </ul>
             <footer className="cart__footer">
               <Totals subtotal={totals.subtotal} total={totals.total} />
-              {!status.open && <ClosedNotice detail={status.detail} />}
               <button type="button" className="btn btn--block" onClick={() => setStep('review')}>
                 Revisar pedido
               </button>
@@ -226,16 +223,7 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
                 </div>
               )}
 
-              {waUrl && !status.open ? (
-                // Fuera del horario no se envían pedidos; el carrito queda guardado en el navegador.
-                <>
-                  <ClosedNotice detail={status.detail} />
-                  <button type="button" className="btn btn--block" disabled>
-                    <ChatIcon size={20} />
-                    Enviar pedido por WhatsApp
-                  </button>
-                </>
-              ) : waUrl ? (
+              {waUrl ? (
                 <a className="btn btn--block" href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => setSent(true)}>
                   <ChatIcon size={20} />
                   Enviar pedido por WhatsApp
@@ -264,14 +252,6 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
         )}
       </div>
     </dialog>
-  );
-}
-
-function ClosedNotice({ detail }: { detail: string }) {
-  return (
-    <p className="notice notice--closed" role="note">
-      <strong>Ahora estamos cerrados</strong> ({detail}). Tu pedido queda guardado aquí para que lo envíes cuando abramos.
-    </p>
   );
 }
 

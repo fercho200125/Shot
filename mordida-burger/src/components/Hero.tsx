@@ -35,7 +35,7 @@ export function Hero() {
             {status.detail}
           </span>
         </p>
-        <p className="eyebrow">Hamburguesas clásicas e insignias</p>
+        <p className="eyebrow hero__eyebrow">Hamburguesas clásicas e insignias</p>
         <h1 id="hero-title" className="hero__title">
           <span className="hero__title-top">Hoy no</span> <span className="hero__title-main">cocinas</span>
         </h1>

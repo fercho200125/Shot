@@ -96,9 +96,9 @@ WhatsApp, dirección, horario y redes sociales se editan en [`src/config.ts`](sr
     (`America/Guayaquil`) aunque el cliente esté en otro país. Los valores son minutos desde la medianoche:
     `opensAt: 18 * 60` = 6 p. m. y `closesAt: 24 * 60` = medianoche. Si cambia el horario, hay que cambiar
     los dos.
-  - En la portada aparece "Abierto ahora · hasta las 12 a. m." o "Cerrado · abrimos hoy a las 6 p. m.".
-    Fuera del horario, el botón "Enviar pedido por WhatsApp" se bloquea y el pedido queda guardado en el
-    navegador del cliente para enviarlo después.
+  - En la portada aparece "Abierto ahora · hasta las 12 a. m." o "Cerrado · abrimos hoy a las 6 p. m."
+    (en el celular, como letrero de neón). Es solo informativo: los pedidos por WhatsApp se pueden enviar
+    a cualquier hora.
 - Redes sociales: Instagram [@mordida_burgersec](https://www.instagram.com/mordida_burgersec).
 
 ## Pendiente de confirmar con el negocio
