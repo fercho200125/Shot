@@ -111,6 +111,11 @@
   font-weight: 700;
 }
 
+/* El letrero de neón solo se muestra en el celular */
+.hero__status-neon {
+  display: none;
+}
+
 .hero__status-detail {
   color: var(--text-muted);
 }
@@ -266,6 +271,66 @@
 
   .hero__lead {
     display: none;
+  }
+
+  /* Celular: "ABIERTO" / "CERRADO" como tubo de neón, sin la cápsula de cristal */
+  .hero__status {
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .hero__status-dot,
+  .hero__status-sep {
+    display: none;
+  }
+
+  /* Se oculta a la vista, pero los lectores de pantalla siguen leyendo "Abierto ahora" */
+  .hero__status-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hero__status-neon {
+    display: block;
+    font: 400 35px/1 var(--font-sign);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 2.2px var(--neon-off);
+  }
+
+  .hero__status.is-open .hero__status-neon {
+    -webkit-text-stroke-color: var(--neon-tube);
+    filter: drop-shadow(0 0 3px var(--neon-glow-soft)) drop-shadow(0 0 10px var(--status-open))
+      drop-shadow(0 0 22px var(--neon-glow-deep));
+  }
+
+  .hero__status-detail {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Sin soporte de contorno de texto: letras rellenas */
+  @supports not (-webkit-text-stroke: 1px black) {
+    .hero__status-neon {
+      color: var(--neon-off);
+    }
+
+    .hero__status.is-open .hero__status-neon {
+      color: var(--neon-tube);
+    }
   }
 
   /* Celular: el título es un cartel crema inclinado con el damero de la marca */

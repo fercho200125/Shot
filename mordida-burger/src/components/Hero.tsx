@@ -24,8 +24,16 @@ export function Hero() {
         <img className="hero__logo" src={asset('img/brand/logo-512.webp')} width="512" height="512" alt="Mordida Burger" />
         <p className={`hero__status${status.open ? ' is-open' : ''}`} role="status">
           <span className="hero__status-dot" aria-hidden="true" />
-          <strong>{status.label}</strong>{' '}
-          <span className="hero__status-detail">· {status.detail}</span>
+          <strong className="hero__status-label">{status.label}</strong>
+          <strong className="hero__status-neon" aria-hidden="true">
+            {status.short}
+          </strong>{' '}
+          <span className="hero__status-detail">
+            <span className="hero__status-sep" aria-hidden="true">
+              ·{' '}
+            </span>
+            {status.detail}
+          </span>
         </p>
         <p className="eyebrow">Hamburguesas clásicas e insignias</p>
         <h1 id="hero-title" className="hero__title">

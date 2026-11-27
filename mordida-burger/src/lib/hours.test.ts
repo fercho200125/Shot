@@ -19,8 +19,8 @@ describe('horario', () => {
   });
 
   it('muestra el estado con su texto', () => {
-    expect(openStatus(MORDIDA, ecuador('20:15'))).toEqual({ open: true, label: 'Abierto ahora', detail: 'hasta las 12 a. m.' });
-    expect(openStatus(MORDIDA, ecuador('15:00'))).toEqual({ open: false, label: 'Cerrado', detail: 'abrimos hoy a las 6 p. m.' });
+    expect(openStatus(MORDIDA, ecuador('20:15'))).toEqual({ open: true, label: 'Abierto ahora', short: 'Abierto', detail: 'hasta las 12 a. m.' });
+    expect(openStatus(MORDIDA, ecuador('15:00'))).toEqual({ open: false, label: 'Cerrado', short: 'Cerrado', detail: 'abrimos hoy a las 6 p. m.' });
     expect(openStatus(MORDIDA, ecuador('00:20')).open).toBe(false);
   });
 

@@ -12,6 +12,8 @@ export interface OpenStatus {
   open: boolean;
   /** "Abierto ahora" o "Cerrado". */
   label: string;
+  /** "Abierto" o "Cerrado": versión corta para el letrero de neón del celular. */
+  short: string;
   /** "hasta las 12 a. m." o "abrimos hoy a las 6 p. m." */
   detail: string;
 }
@@ -40,8 +42,8 @@ export function formatClock(minutes: number): string {
 export function openStatus(hours: OpeningHours, date: Date = new Date()): OpenStatus {
   const now = minutesInZone(date, hours.timeZone);
   if (isOpenAt(hours, now)) {
-    return { open: true, label: 'Abierto ahora', detail: `hasta las ${formatClock(hours.closesAt)}` };
+    return { open: true, label: 'Abierto ahora', short: 'Abierto', detail: `hasta las ${formatClock(hours.closesAt)}` };
   }
   const day = now < hours.opensAt ? 'hoy' : 'mañana';
-  return { open: false, label: 'Cerrado', detail: `abrimos ${day} a las ${formatClock(hours.opensAt)}` };
+  return { open: false, label: 'Cerrado', short: 'Cerrado', detail: `abrimos ${day} a las ${formatClock(hours.opensAt)}` };
 }
