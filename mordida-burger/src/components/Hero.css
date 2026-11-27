@@ -75,11 +75,61 @@
 .hero__content > :nth-child(6) {
   animation-delay: 0.32s;
 }
+.hero__content > :nth-child(7) {
+  animation-delay: 0.38s;
+}
 
 @keyframes hero-in {
   from {
     opacity: 0;
     transform: translateY(18px);
+  }
+}
+
+/* Estado en vivo: "Abierto ahora" / "Cerrado", según la hora de Ecuador */
+.hero__status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  margin-bottom: 18px;
+  padding: 8px 14px 8px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  font: 600 14px/1.2 var(--font-body);
+  color: var(--cream);
+}
+
+.hero__status strong {
+  font-weight: 700;
+}
+
+.hero__status-detail {
+  color: var(--text-muted);
+}
+
+.hero__status-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--status-closed);
+  box-shadow: 0 0 0 4px var(--status-closed-halo);
+}
+
+.hero__status.is-open .hero__status-dot {
+  background: var(--status-open);
+  box-shadow: 0 0 0 4px var(--status-open-halo);
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  50% {
+    box-shadow: 0 0 0 7px transparent;
   }
 }
 

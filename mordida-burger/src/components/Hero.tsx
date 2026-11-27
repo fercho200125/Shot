@@ -1,8 +1,10 @@
+import { useOpenStatus } from '../hooks/useOpenStatus';
 import { asset } from '../lib/asset';
 import { ArrowDownIcon } from './Icons';
 import './Hero.css';
 
 export function Hero() {
+  const status = useOpenStatus();
   return (
     <section id="inicio" className="hero" aria-labelledby="hero-title">
       <div className="hero__photo">
@@ -19,6 +21,11 @@ export function Hero() {
 
       <div className="hero__content wrap">
         <img className="hero__logo" src={asset('img/brand/logo-512.webp')} width="512" height="512" alt="Mordida Burger" />
+        <p className={`hero__status${status.open ? ' is-open' : ''}`} role="status">
+          <span className="hero__status-dot" aria-hidden="true" />
+          <strong>{status.label}</strong>{' '}
+          <span className="hero__status-detail">· {status.detail}</span>
+        </p>
         <p className="eyebrow">Hamburguesas clásicas e insignias</p>
         <h1 id="hero-title" className="hero__title">
           Hoy no <span>cocinas</span>
@@ -31,8 +38,6 @@ export function Hero() {
           </a>
         </div>
         <ul className="hero__facts" aria-label="En cada hamburguesa">
-          <li>Pan de papa</li>
-          <li>150 g de carne de res</li>
           <li>Papas fritas incluidas</li>
         </ul>
       </div>

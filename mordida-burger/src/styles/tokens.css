@@ -21,6 +21,12 @@
   --text-muted: rgb(255 250 230 / 0.68);
   --text-faint: rgb(255 250 230 / 0.48);
 
+  /* Estado del local (abierto / cerrado) */
+  --status-open: #7ee2a8;
+  --status-open-halo: rgb(126 226 168 / 0.22);
+  --status-closed: #ff9c9c;
+  --status-closed-halo: rgb(255 156 156 / 0.2);
+
   /* Superficies */
   --surface: var(--night-700);
   --surface-raised: var(--night-600);

@@ -1,3 +1,5 @@
+import type { OpeningHours } from './lib/hours';
+
 /**
  * Datos del negocio. Los campos en `null` se muestran como "Por confirmar".
  * Completa solo con información confirmada por Mordida Burger.
@@ -8,6 +10,8 @@ export interface BusinessConfig {
   whatsappNumber: string;
   address: string | null;
   hours: string | null;
+  /** Horario que usa la web para mostrar "Abierto/Cerrado" y bloquear el envío del pedido. */
+  openingHours: OpeningHours;
   /** `handle` es el usuario que se muestra en Contacto (ej. @mordida_burgersec). */
   social: { label: string; handle?: string; url: string }[];
 }
@@ -20,5 +24,6 @@ export const business: BusinessConfig = {
   whatsappNumber: (envNumber || '593984833313').replace(/\D/g, ''),
   address: 'Avenida J15 entre calles 294 y 295, barrio Jocay, Manta',
   hours: 'Todos los días, de 6:00 p. m. a 12:00 a. m.',
+  openingHours: { timeZone: 'America/Guayaquil', opensAt: 18 * 60, closesAt: 24 * 60 },
   social: [{ label: 'Instagram', handle: '@mordida_burgersec', url: 'https://www.instagram.com/mordida_burgersec' }],
 };
