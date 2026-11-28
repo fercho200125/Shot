@@ -46,7 +46,15 @@ export function Footer() {
           )}
         </div>
       </div>
-      <p className="footer__legal wrap">© {new Date().getFullYear()} Mordida Burger. Precios en dólares (USD).</p>
+      <div className="footer__legal wrap">
+        <p>© {new Date().getFullYear()} Mordida Burger. Precios en dólares (USD).</p>
+        <a className="footer__credit" href={business.credit.url} target="_blank" rel="noopener noreferrer">
+          {business.credit.label}{' '}
+          <img src={asset(business.credit.logo)} width="22" height="22" alt="" loading="lazy" />{' '}
+          <b>{business.credit.name}</b>
+          <span className="sr-only"> (Instagram)</span>
+        </a>
+      </div>
     </footer>
   );
 }

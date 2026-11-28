@@ -64,10 +64,43 @@
 }
 
 .footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
   font-size: 13px;
   color: var(--text-faint);
+}
+
+/* Crédito de Fex Estudio: lleva a su Instagram */
+.footer__credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--text-faint);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer__credit b {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.footer__credit img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.footer__credit:hover,
+.footer__credit:hover b {
+  color: var(--cream);
 }
 
 @media (max-width: 759px) {
