@@ -310,7 +310,9 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: transparent;
-    -webkit-text-stroke: 2.2px var(--neon-off);
+    -webkit-text-stroke: 2.2px var(--neon-red-tube);
+    filter: drop-shadow(0 0 3px var(--neon-red-soft)) drop-shadow(0 0 10px var(--neon-red))
+      drop-shadow(0 0 22px var(--neon-red-deep));
   }
 
   .hero__status.is-open .hero__status-neon {
@@ -327,7 +329,7 @@
   /* Sin soporte de contorno de texto: letras rellenas */
   @supports not (-webkit-text-stroke: 1px black) {
     .hero__status-neon {
-      color: var(--neon-off);
+      color: var(--neon-red);
     }
 
     .hero__status.is-open .hero__status-neon {
