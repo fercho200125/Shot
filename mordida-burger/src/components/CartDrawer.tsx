@@ -145,7 +145,7 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
               <CartSuggestions />
             </div>
             <footer className="cart__footer">
-              <Totals subtotal={totals.subtotal} total={totals.total} />
+              <Totals total={totals.total} />
               <button type="button" className="btn btn--block" onClick={() => setStep('delivery')}>
                 Continuar
               </button>
@@ -206,7 +206,7 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
                     </li>
                   ))}
                 </ul>
-                <Totals subtotal={totals.subtotal} total={totals.total} />
+                <Totals total={totals.total} />
               </div>
 
               <CheckoutRecap checkout={checkout} total={totals.total} onEdit={setStep} />
@@ -290,13 +290,10 @@ function NextButton(props: { ready: boolean; hint: string; label: string; onNext
   );
 }
 
-function Totals({ subtotal, total }: { subtotal: number; total: number }) {
+/** Solo el total: sin envío ni recargos, un subtotal repetiría el mismo monto. */
+function Totals({ total }: { total: number }) {
   return (
     <dl className="totals">
-      <div>
-        <dt>Subtotal</dt>
-        <dd>{formatPrice(subtotal)}</dd>
-      </div>
       <div className="totals__total">
         <dt>Total</dt>
         <dd>{formatPrice(total)}</dd>
