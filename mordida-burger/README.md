@@ -101,9 +101,9 @@ WhatsApp, dirección, horario y redes sociales se editan en [`src/config.ts`](sr
     a cualquier hora.
 - Redes sociales: Instagram [@mordida_burgersec](https://www.instagram.com/mordida_burgersec).
 - Transferencia (`transfer`): Banco Pichincha, cuenta de ahorros. Se muestra en "Revisa tu pedido" con botones
-  para copiar el número de cuenta, la cédula y el monto. Sin `logo`, el banco aparece con sus iniciales; para
-  usar el logo oficial, pon la imagen en `public/img/brand/` y su ruta en `transfer.logo`. Con `transfer: null`
-  la tarjeta desaparece.
+  para copiar el número de cuenta y la cédula (el monto no se repite: ya está en el total del pedido). El logo
+  está en `public/img/brand/pichincha-logo.webp` (`transfer.logo`); sin `logo`, el banco aparece con sus
+  iniciales. Con `transfer: null` la tarjeta desaparece.
 
 ## Pendiente de confirmar con el negocio
 

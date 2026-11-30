@@ -6,9 +6,9 @@ import { formatPrice } from '../lib/money';
 import { CheckIcon, CopyIcon } from './Icons';
 import './BankTransferCard.css';
 
-type Field = 'number' | 'id' | 'amount';
+type Field = 'number' | 'id';
 
-/** Datos para pagar por transferencia, con botones para copiar el número, la cédula y el monto. */
+/** Datos para pagar por transferencia, con botones para copiar el número y la cédula. */
 export function BankTransferCard({ total }: { total: number }) {
   const transfer = business.transfer;
   const [copied, setCopied] = useState<Field | null>(null);
@@ -76,13 +76,6 @@ export function BankTransferCard({ total }: { total: number }) {
           <dd>
             {transfer.idNumber}
             {iconButton('id', transfer.idNumber, 'Copiar la cédula')}
-          </dd>
-        </div>
-        <div className="transfer__amount">
-          <dt>Monto a transferir</dt>
-          <dd>
-            {formatPrice(total)}
-            {iconButton('amount', (total / 100).toFixed(2), 'Copiar el monto')}
           </dd>
         </div>
       </dl>

@@ -28,12 +28,13 @@
   flex: none;
   width: 44px;
   height: 44px;
-  border-radius: 13px;
   object-fit: contain;
 }
 
+/* Sin logo: placa con las iniciales del banco. El logo oficial ya trae su forma. */
 .transfer__logo--initials {
   display: grid;
+  border-radius: 13px;
   place-items: center;
   background: var(--bank-accent);
   color: var(--bank-ink);
@@ -101,7 +102,7 @@
   border-bottom: 1px solid var(--line);
 }
 
-.transfer__rows .transfer__amount {
+.transfer__rows div:last-child {
   border-bottom: 0;
 }
 
@@ -119,10 +120,6 @@
   text-align: right;
   color: var(--cream);
   font-variant-numeric: tabular-nums;
-}
-
-.transfer__amount dd {
-  font: 700 19px/1 var(--font-display);
 }
 
 .transfer__icon-btn {

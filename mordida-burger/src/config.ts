@@ -10,7 +10,7 @@ export interface BusinessConfig {
   whatsappNumber: string;
   address: string | null;
   hours: string | null;
-  /** Horario que usa la web para mostrar "Abierto/Cerrado" y bloquear el envío del pedido. */
+  /** Horario que usa la web para mostrar "Abierto/Cerrado" (solo informativo: se puede pedir a cualquier hora). */
   openingHours: OpeningHours;
   /** `handle` es el usuario que se muestra en Contacto (ej. @mordida_burgersec). */
   social: { label: string; handle?: string; url: string }[];
@@ -44,6 +44,7 @@ export const business: BusinessConfig = {
     number: '2209364454',
     holder: 'Cañarte Parrales Orley',
     idNumber: '1317879094',
+    logo: 'img/brand/pichincha-logo.webp',
   },
   credit: {
     label: 'Sitio creado por',
