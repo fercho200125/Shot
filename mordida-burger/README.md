@@ -43,7 +43,7 @@ publicada es preferible `dist/`, que carga las imágenes en el tamaño adecuado 
 
 El número oficial (`593984833313`, es decir, wa.me/593984833313) está en [`src/config.ts`](src/config.ts).
 Al enviar, la web abre `https://wa.me/593984833313?text=<resumen del pedido>`. No confirma pedidos por su
-cuenta: la confirmación llega desde el local por WhatsApp. El cliente también puede **copiar el resumen**.
+cuenta: la confirmación llega desde el local por WhatsApp. El mensaje indica que el pago es por transferencia.
 
 Para usar otro número sin tocar el código, define `VITE_WHATSAPP_NUMBER` (con código de país, solo dígitos)
 en `.env.local` o en las variables de entorno del hosting y vuelve a compilar. Si el número queda vacío
@@ -100,6 +100,10 @@ WhatsApp, dirección, horario y redes sociales se editan en [`src/config.ts`](sr
     (en el celular, como letrero de neón). Es solo informativo: los pedidos por WhatsApp se pueden enviar
     a cualquier hora.
 - Redes sociales: Instagram [@mordida_burgersec](https://www.instagram.com/mordida_burgersec).
+- Transferencia (`transfer`): Banco Pichincha, cuenta de ahorros. Se muestra en "Revisa tu pedido" con botones
+  para copiar el número de cuenta, la cédula y el monto. Sin `logo`, el banco aparece con sus iniciales; para
+  usar el logo oficial, pon la imagen en `public/img/brand/` y su ruta en `transfer.logo`. Con `transfer: null`
+  la tarjeta desaparece.
 
 ## Pendiente de confirmar con el negocio
 

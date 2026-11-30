@@ -5,7 +5,8 @@ import { useModalDialog } from '../hooks/useModalDialog';
 import { asset } from '../lib/asset';
 import { formatPrice } from '../lib/money';
 import { buildOrderMessage, whatsappUrl } from '../lib/order';
-import { ArrowLeftIcon, ChatIcon, CheckIcon, CloseIcon, CopyIcon, TrashIcon } from './Icons';
+import { BankTransferCard } from './BankTransferCard';
+import { ArrowLeftIcon, ChatIcon, CloseIcon, TrashIcon } from './Icons';
 import { ProductVisual } from './ProductVisual';
 import { QuantityStepper } from './QuantityStepper';
 import './Sheet.css';
@@ -19,31 +20,12 @@ interface Props {
 
 type Step = 'cart' | 'review';
 
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    document.body.append(area);
-    area.select();
-    const ok = document.execCommand('copy');
-    area.remove();
-    return ok;
-  }
-}
-
 export function CartDrawer({ open, onClose, onBrowse }: Props) {
   const dialogProps = useModalDialog(open, onClose);
   const { lines, totals, dispatch } = useCart();
   const [step, setStep] = useState<Step>('cart');
   const [name, setName] = useState('');
   const [comments, setComments] = useState('');
-  const [copied, setCopied] = useState(false);
   const [sent, setSent] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -67,12 +49,6 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
     }
     headingRef.current?.focus();
   }, [step]);
-
-  useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(t);
-  }, [copied]);
 
   const message = buildOrderMessage(lines, totals, { name, comments });
   const waUrl = whatsappUrl(business.whatsappNumber, message);
@@ -177,6 +153,8 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
                 <Totals subtotal={totals.subtotal} total={totals.total} />
               </div>
 
+              <BankTransferCard total={totals.total} />
+
               <div className="cart__fields">
                 <label htmlFor="order-name">
                   Tu nombre <span>(opcional)</span>
@@ -231,7 +209,7 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
               ) : (
                 <>
                   <p className="notice notice--warn" role="note">
-                    Falta configurar el número oficial de WhatsApp del negocio. Mientras tanto puedes copiar el resumen.
+                    Falta configurar el número oficial de WhatsApp del negocio.
                   </p>
                   <button type="button" className="btn btn--block" disabled>
                     <ChatIcon size={20} />
@@ -239,14 +217,6 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
                   </button>
                 </>
               )}
-              <button
-                type="button"
-                className="btn btn--glass btn--block"
-                onClick={async () => setCopied(await copyText(message))}
-              >
-                {copied ? <CheckIcon size={20} /> : <CopyIcon size={20} />}
-                {copied ? 'Resumen copiado' : 'Copiar resumen'}
-              </button>
             </footer>
           </>
         )}

@@ -1,0 +1,175 @@
+.transfer {
+  margin: -8px 0 22px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgb(255 209 0 / 0.1), rgb(255 250 230 / 0.04) 45%), rgb(255 250 230 / 0.04);
+  border: 1px solid rgb(255 209 0 / 0.35);
+}
+
+.transfer__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.transfer__head h3 {
+  margin: 0;
+  font: 700 17px/1.1 var(--font-display);
+  color: var(--cream);
+}
+
+.transfer__head p {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.transfer__logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  object-fit: contain;
+}
+
+.transfer__logo--initials {
+  display: grid;
+  place-items: center;
+  background: var(--bank-accent);
+  color: var(--bank-ink);
+  font: 800 16px/1 var(--font-body);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.15);
+}
+
+.transfer__account {
+  margin: 14px 0 10px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 14px;
+  background: rgb(18 10 23 / 0.45);
+  border: 1px solid var(--line);
+}
+
+.transfer__label {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.transfer__account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.transfer__account-row b {
+  font: 700 25px/1 var(--font-display);
+  letter-spacing: 0.07em;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+.transfer__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  color: var(--violet);
+  font: 700 14px/1 var(--font-display);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.transfer__copy:active,
+.transfer__icon-btn:active {
+  transform: scale(0.94);
+}
+
+.transfer__rows {
+  margin: 0;
+}
+
+.transfer__rows div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.transfer__rows .transfer__amount {
+  border-bottom: 0;
+}
+
+.transfer__rows dt {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.transfer__rows dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+.transfer__amount dd {
+  font: 700 19px/1 var(--font-display);
+}
+
+.transfer__icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--violet-200);
+  background: rgb(180 138 214 / 0.14);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.transfer__steps {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed var(--line-strong);
+  list-style: none;
+  counter-reset: step;
+}
+
+.transfer__steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.transfer__steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bank-accent);
+  color: var(--bank-ink);
+  font: 800 12px/1 var(--font-body);
+}
+
+.transfer__steps b {
+  color: var(--cream);
+}

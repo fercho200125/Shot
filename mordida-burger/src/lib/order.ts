@@ -17,6 +17,7 @@ export function buildOrderMessage(lines: ResolvedLine[], totals: CartTotals, det
     if (line.note) out.push(`   Nota: ${line.note}`);
   }
   out.push('', `Subtotal: ${formatPrice(totals.subtotal)}`, `Total: ${formatPrice(totals.total)}`);
+  if (business.transfer) out.push(`Pago: transferencia a ${business.transfer.bank} (envío la captura del comprobante).`);
   const name = details.name.trim();
   const comments = details.comments.trim();
   if (name || comments) out.push('');

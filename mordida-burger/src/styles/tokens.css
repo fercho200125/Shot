@@ -35,6 +35,10 @@
   --neon-red: #ff5a6a;
   --neon-red-deep: #d61f3a;
 
+  /* Banco para transferencias (Pichincha) */
+  --bank-accent: #ffd100;
+  --bank-ink: #0f265c;
+
   /* Superficies */
   --surface: var(--night-700);
   --surface-raised: var(--night-600);
