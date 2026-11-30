@@ -46,7 +46,7 @@ export function buildOrderMessage(lines: ResolvedLine[], totals: CartTotals, det
     for (const extra of line.extras) out.push(`   + ${extra.name} (${formatPrice(extra.price)})`);
     if (line.note) out.push(`   Nota: ${line.note}`);
   }
-  out.push('', `Subtotal: ${formatPrice(totals.subtotal)}`, `Total: ${formatPrice(totals.total)}`);
+  out.push('', `Total: ${formatPrice(totals.total)}`);
   const extra = details.checkout ? checkoutLines(details.checkout, totals.total) : [];
   if (extra.length) out.push('', ...extra);
   const name = details.name.trim();

@@ -19,6 +19,7 @@ describe('pedido por WhatsApp', () => {
     expect(msg).toContain('Nota: sin cebolla');
     expect(msg).toContain('• 1 × Coca-Cola 1 litro — $1.50');
     expect(msg).toContain('Total: $11.50');
+    expect(msg).not.toContain('Subtotal');
     expect(msg).toContain('Nombre: Ana');
     expect(msg).not.toContain('Comentarios');
     expect(msg).not.toContain('Entrega:');
