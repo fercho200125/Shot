@@ -43,7 +43,22 @@ publicada es preferible `dist/`, que carga las imágenes en el tamaño adecuado 
 
 El número oficial (`593984833313`, es decir, wa.me/593984833313) está en [`src/config.ts`](src/config.ts).
 Al enviar, la web abre `https://wa.me/593984833313?text=<resumen del pedido>`. No confirma pedidos por su
-cuenta: la confirmación llega desde el local por WhatsApp. El mensaje indica que el pago es por transferencia.
+cuenta: la confirmación llega desde el local por WhatsApp.
+
+Después del carrito, el pedido va en tres pasos (`src/components/CheckoutSteps.tsx`, lógica en
+`src/lib/checkout.ts`):
+
+1. **Entrega**: retiro en el local (muestra la dirección del local) o a domicilio. A domicilio pide la
+   ubicación del celular ("Enviar mi ubicación", con permiso del cliente) o una dirección/referencia; con una
+   de las dos ya puede seguir. La ubicación viaja en el mensaje como enlace de Google Maps.
+2. **Pago**: transferencia (la tarjeta de Banco Pichincha) o efectivo. En efectivo a domicilio pregunta con
+   cuánto paga (exacto, dos billetes sugeridos según el total, u otro monto) y calcula el cambio.
+3. **Revisa y envía**: resumen, entrega y pago elegidos (con "Cambiar"), nombre y comentarios.
+
+El mensaje añade, después del total, la entrega, la dirección, la ubicación y la forma de pago.
+
+En el carrito, "¿Le sumas algo?" sugiere Coca-Cola 500 ml, Fuze Tea y aros de cebolla (`cartSuggestionIds`
+en `menu.ts`). No sugiere lo que ya está en el pedido, ni bebidas si ya hay una.
 
 Para usar otro número sin tocar el código, define `VITE_WHATSAPP_NUMBER` (con código de país, solo dígitos)
 en `.env.local` o en las variables de entorno del hosting y vuelve a compilar. Si el número queda vacío
@@ -100,7 +115,7 @@ WhatsApp, dirección, horario y redes sociales se editan en [`src/config.ts`](sr
     (en el celular, como letrero de neón). Es solo informativo: los pedidos por WhatsApp se pueden enviar
     a cualquier hora.
 - Redes sociales: Instagram [@mordida_burgersec](https://www.instagram.com/mordida_burgersec).
-- Transferencia (`transfer`): Banco Pichincha, cuenta de ahorros. Se muestra en "Revisa tu pedido" con botones
+- Transferencia (`transfer`): Banco Pichincha, cuenta de ahorros. Se muestra en el paso de pago con botones
   para copiar el número de cuenta y la cédula (el monto no se repite: ya está en el total del pedido). El logo
   está en `public/img/brand/pichincha-logo.webp` (`transfer.logo`); sin `logo`, el banco aparece con sus
   iniciales. Con `transfer: null` la tarjeta desaparece.
@@ -111,6 +126,7 @@ WhatsApp, dirección, horario y redes sociales se editan en [`src/config.ts`](sr
 | --- | --- |
 | **Spicy Crunch Burger — $10.49** | En el PDF solo existe como **texto oculto** bajo el bloque "CENSORED". Está en `menu.ts` con `published: false`. También hay texto oculto "Truffle Royale", sin precio, que no se incluyó. |
 | Complementos o extras | El PDF no define ninguno, así que no hay extras a la venta. |
+| Envío a domicilio | No se sabe si tiene costo ni si depende de la zona. La web no muestra ningún costo de envío; se coordina por WhatsApp. |
 | Fotos | Faltan fotos reales de Meat, bebidas y adicionales. Por ahora se usan ilustraciones de marca. Las fotos actuales miden 1024 px; con originales más grandes la portada se vería más nítida en pantallas grandes. |
 | Ortografía | Se corrigió "mozarella" → "mozzarella", "Piña" → "piña", "Coca cola" → "Coca-Cola" y "Fuse tea" → "Fuze Tea" (nombre comercial). |
 | Imagen de referencia | `mordida-referencia.png` no venía adjunta. El diseño sigue la dirección descrita en el encargo. |

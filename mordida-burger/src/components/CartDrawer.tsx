@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { business } from '../config';
 import { useCart } from '../hooks/CartContext';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { asset } from '../lib/asset';
 import { formatPrice } from '../lib/money';
+import { cashTooLow, deliveryReady, emptyCheckout, paymentReady, type Checkout } from '../lib/checkout';
 import { buildOrderMessage, whatsappUrl } from '../lib/order';
-import { BankTransferCard } from './BankTransferCard';
-import { ArrowLeftIcon, ChatIcon, CloseIcon, TrashIcon } from './Icons';
+import { CartSuggestions } from './CartSuggestions';
+import { CheckoutRecap, DeliveryStep, PaymentStep, StepIntro } from './CheckoutSteps';
+import { ArrowLeftIcon, ArrowRightIcon, ChatIcon, CloseIcon, TrashIcon } from './Icons';
 import { ProductVisual } from './ProductVisual';
 import { QuantityStepper } from './QuantityStepper';
 import './Sheet.css';
@@ -18,7 +20,14 @@ interface Props {
   onBrowse: () => void;
 }
 
-type Step = 'cart' | 'review';
+/** Carrito y, después, los tres pasos del pedido: entrega, pago y envío. */
+type Step = 'cart' | 'delivery' | 'payment' | 'review';
+
+const PREVIOUS: Record<Exclude<Step, 'cart'>, { step: Step; label: string }> = {
+  delivery: { step: 'cart', label: 'Volver al pedido' },
+  payment: { step: 'delivery', label: 'Volver a la entrega' },
+  review: { step: 'payment', label: 'Volver al pago' },
+};
 
 export function CartDrawer({ open, onClose, onBrowse }: Props) {
   const dialogProps = useModalDialog(open, onClose);
@@ -26,8 +35,11 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
   const [step, setStep] = useState<Step>('cart');
   const [name, setName] = useState('');
   const [comments, setComments] = useState('');
+  const [checkout, setCheckout] = useState<Checkout>(emptyCheckout);
   const [sent, setSent] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  const update = useCallback((patch: Partial<Checkout>) => setCheckout((c) => ({ ...c, ...patch })), []);
   const firstRender = useRef(true);
 
   useEffect(() => {
@@ -41,16 +53,16 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
     if (lines.length === 0) setStep('cart');
   }, [lines.length]);
 
-  // Al cambiar de paso, lleva el foco al título para lectores de pantalla.
+  // Al cambiar de paso, lleva el foco al título (o a la pregunta del paso) para lectores de pantalla.
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;
     }
-    headingRef.current?.focus();
+    (step === 'cart' ? headingRef : stepHeadingRef).current?.focus();
   }, [step]);
 
-  const message = buildOrderMessage(lines, totals, { name, comments });
+  const message = buildOrderMessage(lines, totals, { name, comments, checkout });
   const waUrl = whatsappUrl(business.whatsappNumber, message);
   const empty = lines.length === 0;
 
@@ -58,13 +70,18 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
     <dialog className="sheet sheet--cart glass glass--dense" aria-labelledby="cart-title" {...dialogProps}>
       <div className="cart">
         <header className="cart__header">
-          {step === 'review' && (
-            <button type="button" className="icon-btn" onClick={() => setStep('cart')} aria-label="Volver a editar el pedido">
+          {step !== 'cart' && (
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setStep(PREVIOUS[step].step)}
+              aria-label={PREVIOUS[step].label}
+            >
               <ArrowLeftIcon />
             </button>
           )}
           <h2 id="cart-title" className="cart__title" ref={headingRef} tabIndex={-1}>
-            {step === 'cart' ? 'Tu pedido' : 'Revisa tu pedido'}
+            Tu pedido
           </h2>
           {!empty && step === 'cart' && (
             <span className="cart__count">
@@ -87,53 +104,92 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
           </div>
         ) : step === 'cart' ? (
           <>
-            <ul className="cart__lines">
-              {lines.map((line) => (
-                <li key={line.key} className="line">
-                  <ProductVisual product={line.product} variant="thumb" />
-                  <div className="line__info">
-                    <div className="line__top">
-                      <p className="line__name">{line.product.name}</p>
-                      <p className="line__total">{formatPrice(line.total)}</p>
+            <div className="cart__lines">
+              <ul className="cart__list">
+                {lines.map((line) => (
+                  <li key={line.key} className="line">
+                    <ProductVisual product={line.product} variant="thumb" />
+                    <div className="line__info">
+                      <div className="line__top">
+                        <p className="line__name">{line.product.name}</p>
+                        <p className="line__total">{formatPrice(line.total)}</p>
+                      </div>
+                      <p className="line__unit">{formatPrice(line.unitPrice)} c/u</p>
+                      {line.extras.map((e) => (
+                        <p key={e.id} className="line__extra">
+                          + {e.name} ({formatPrice(e.price)})
+                        </p>
+                      ))}
+                      {line.note && <p className="line__note">Nota: {line.note}</p>}
+                      <div className="line__controls">
+                        <QuantityStepper
+                          value={line.quantity}
+                          label={line.product.name}
+                          onIncrement={() => dispatch({ type: 'increment', key: line.key })}
+                          onDecrement={() => dispatch({ type: 'decrement', key: line.key })}
+                        />
+                        <button
+                          type="button"
+                          className="line__remove"
+                          onClick={() => dispatch({ type: 'remove', key: line.key })}
+                          aria-label={`Eliminar ${line.product.name} del pedido`}
+                        >
+                          <TrashIcon size={16} />
+                          <span aria-hidden="true">Eliminar</span>
+                        </button>
+                      </div>
                     </div>
-                    <p className="line__unit">{formatPrice(line.unitPrice)} c/u</p>
-                    {line.extras.map((e) => (
-                      <p key={e.id} className="line__extra">
-                        + {e.name} ({formatPrice(e.price)})
-                      </p>
-                    ))}
-                    {line.note && <p className="line__note">Nota: {line.note}</p>}
-                    <div className="line__controls">
-                      <QuantityStepper
-                        value={line.quantity}
-                        label={line.product.name}
-                        onIncrement={() => dispatch({ type: 'increment', key: line.key })}
-                        onDecrement={() => dispatch({ type: 'decrement', key: line.key })}
-                      />
-                      <button
-                        type="button"
-                        className="line__remove"
-                        onClick={() => dispatch({ type: 'remove', key: line.key })}
-                        aria-label={`Eliminar ${line.product.name} del pedido`}
-                      >
-                        <TrashIcon size={16} />
-                        <span aria-hidden="true">Eliminar</span>
-                      </button>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ul>
+              <CartSuggestions />
+            </div>
             <footer className="cart__footer">
               <Totals subtotal={totals.subtotal} total={totals.total} />
-              <button type="button" className="btn btn--block" onClick={() => setStep('review')}>
-                Revisar pedido
+              <button type="button" className="btn btn--block" onClick={() => setStep('delivery')}>
+                Continuar
               </button>
+            </footer>
+          </>
+        ) : step === 'delivery' || step === 'payment' ? (
+          <>
+            <div className="cart__review checkout">
+              {step === 'delivery' ? (
+                <DeliveryStep checkout={checkout} update={update} headingRef={stepHeadingRef} />
+              ) : (
+                <PaymentStep checkout={checkout} update={update} total={totals.total} headingRef={stepHeadingRef} />
+              )}
+            </div>
+            <footer className="cart__footer">
+              {step === 'delivery' ? (
+                <NextButton
+                  ready={deliveryReady(checkout)}
+                  hint={
+                    checkout.delivery
+                      ? 'Envía tu ubicación o escribe una dirección para continuar.'
+                      : 'Elige cómo lo recibes para continuar.'
+                  }
+                  label="Siguiente: pago"
+                  onNext={() => setStep('payment')}
+                />
+              ) : (
+                <NextButton
+                  ready={paymentReady(checkout, totals.total)}
+                  hint={
+                    cashTooLow(checkout, totals.total)
+                      ? 'Revisa el monto en efectivo para continuar.'
+                      : 'Elige cómo pagas para continuar.'
+                  }
+                  label="Siguiente: revisar y enviar"
+                  onNext={() => setStep('review')}
+                />
+              )}
             </footer>
           </>
         ) : (
           <>
-            <div className="cart__review">
+            <div className="cart__review checkout">
+              <StepIntro index={3} title="Revisa y envía" headingRef={stepHeadingRef} />
               <div className="summary">
                 <ul className="summary__lines">
                   {lines.map((line) => (
@@ -153,7 +209,7 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
                 <Totals subtotal={totals.subtotal} total={totals.total} />
               </div>
 
-              <BankTransferCard total={totals.total} />
+              <CheckoutRecap checkout={checkout} total={totals.total} onEdit={setStep} />
 
               <div className="cart__fields">
                 <label htmlFor="order-name">
@@ -222,6 +278,19 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
         )}
       </div>
     </dialog>
+  );
+}
+
+function NextButton(props: { ready: boolean; hint: string; label: string; onNext: () => void }) {
+  const { ready, hint, label, onNext } = props;
+  return (
+    <>
+      {!ready && <p className="checkout__hint">{hint}</p>}
+      <button type="button" className="btn btn--block" disabled={!ready} onClick={onNext}>
+        {label}
+        <ArrowRightIcon size={20} />
+      </button>
+    </>
   );
 }
 

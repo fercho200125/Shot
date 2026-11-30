@@ -46,6 +46,11 @@
   margin: 0;
   padding: 8px 22px;
   overflow-y: auto;
+}
+
+.cart__list {
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 

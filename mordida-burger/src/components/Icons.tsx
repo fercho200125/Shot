@@ -80,6 +80,38 @@ export const HomeIcon = (p: IconProps) => (
     <path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z" />
   </Icon>
 );
+export const ArrowRightIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Icon>
+);
+export const StoreIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4.5 10.5V20h15v-9.5" />
+    <path d="M3.5 7.5 5.2 4h13.6l1.7 3.5a2.8 2.8 0 0 1-5.6 0 2.8 2.8 0 0 1-5.6 0 2.8 2.8 0 0 1-5.6 0Z" />
+    <path d="M10 20v-5h4v5" />
+  </Icon>
+);
+export const BankIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3.5 9.5h17L12 4.5Z" />
+    <path d="M6 10v7M10 10v7M14 10v7M18 10v7M4 20h16" />
+  </Icon>
+);
+export const CashIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="2.5" y="6" width="19" height="12" rx="2.5" />
+    <circle cx="12" cy="12" r="2.6" />
+    <path d="M6 9.5v.01M18 14.5v.01" />
+  </Icon>
+);
+export const LocateIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="7" />
+    <circle cx="12" cy="12" r="2.6" fill="currentColor" />
+    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+  </Icon>
+);
 export const MenuBookIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13ZM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13V4Z" />

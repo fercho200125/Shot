@@ -1,5 +1,5 @@
 import { describe as suite, expect, it } from 'vitest';
-import { categories, describe, getProduct, menuTabs, productsIn, productsInTab, products, publishedProducts, teasers } from './menu';
+import { cartSuggestionIds, categories, describe, getProduct, menuTabs, productsIn, productsInTab, products, publishedProducts, teasers } from './menu';
 
 // Precios y textos tal como aparecen en la página 2 del PDF "Copia Menú Mordida".
 const PDF_PRICES: Record<string, number> = {
@@ -71,5 +71,10 @@ suite('menú', () => {
 
   it('ids únicos', () => {
     expect(new Set(products.map((p) => p.id)).size).toBe(products.length);
+  });
+
+  it('"¿Le sumas algo?" sugiere bebidas y adicionales publicados', () => {
+    const suggested = cartSuggestionIds.map((id) => getProduct(id));
+    expect(suggested.every((p) => p?.published && (p.category === 'bebidas' || p.category === 'adicionales'))).toBe(true);
   });
 });

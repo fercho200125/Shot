@@ -273,6 +273,9 @@ export const products: Product[] = [
 /**
  * Tarjetas informativas que no se pueden pedir (el PDF muestra una insignia "CENSORED").
  */
+/** "¿Le sumas algo?" en el carrito, en este orden. */
+export const cartSuggestionIds = ['coca-cola-500ml', 'fuze-tea-personal', 'aros-de-cebolla'];
+
 export interface Teaser {
   id: string;
   category: CategoryId;
