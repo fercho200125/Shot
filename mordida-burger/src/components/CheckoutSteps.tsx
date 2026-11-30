@@ -180,7 +180,7 @@ export function DeliveryStep({
           {(geo === 'denied' || geo === 'error') && (
             <p className="checkout__error" role="alert">
               {geo === 'denied'
-                ? 'No se dio permiso para ver la ubicación. Puedes escribir tu dirección.'
+                ? 'Tu celular no dio acceso a la ubicación. Actívala en los ajustes o escribe tu dirección.'
                 : 'No pudimos obtener tu ubicación. Intenta de nuevo o escribe tu dirección.'}
             </p>
           )}

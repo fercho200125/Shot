@@ -236,10 +236,6 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
                 />
               </div>
 
-              <details className="preview">
-                <summary>Ver el mensaje que se enviará</summary>
-                <pre>{message}</pre>
-              </details>
               <p className="cart__legal">Esta web no procesa pagos. El pago y la confirmación se coordinan con el local.</p>
             </div>
 
