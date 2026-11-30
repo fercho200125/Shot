@@ -155,6 +155,8 @@ public/img/              fotos de producto, logo e ilustraciones
   (SF Pro / Helvetica), como el Helvetica del PDF.
 - En el celular, el título de portada "Hoy no cocinas" es un cartel crema inclinado con el damero de la
   marca, en **Lilita One** (también incluida). En computadora y tablet se mantiene el título en League Spartan.
+- En el celular, el pie de página cierra con el logo grande al centro y un botón con el Instagram
+  (@mordida_burgersec); debajo, "Explora" y "Visítanos". En computadora y tablet el pie mantiene sus cuatro columnas.
 - El logo, los personajes (hamburguesa, papas, fantasma), el fuego de "Spicy", el damero y la retícula
   de papel salen del PDF original. Los personajes vectoriales se extrajeron sin el fondo.
 - El efecto cristal se reserva para la navegación, el carrito, la ficha de producto, las pestañas de

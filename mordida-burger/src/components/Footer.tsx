@@ -1,7 +1,11 @@
 import { business } from '../config';
 import { asset } from '../lib/asset';
+import { InstagramIcon } from './Icons';
 import { SECTIONS } from './Navbar';
 import './Footer.css';
+
+/** "6:00 p. m." sin que "p." y "m." queden en líneas distintas. */
+const keepTogether = (text: string) => text.replace(/ ([ap])\. m\./g, ' $1. m.');
 
 export function Footer() {
   return (
@@ -9,10 +13,27 @@ export function Footer() {
       <div className="checker" aria-hidden="true" />
       <div className="footer__inner wrap">
         <div className="footer__brand">
-          <img src={asset('img/brand/logo-256.webp')} width="88" height="88" alt="Mordida Burger" loading="lazy" />
-          <p>
-            Hamburguesas con pan de papa, 150 g de carne de res y salsa Mordida. Una mordida lo cambia todo.
-          </p>
+          <img
+            src={asset('img/brand/logo-256.webp')}
+            srcSet={`${asset('img/brand/logo-256.webp')} 256w, ${asset('img/brand/logo-512.webp')} 512w`}
+            sizes="(max-width: 759px) 168px, 88px"
+            width="88"
+            height="88"
+            alt="Mordida Burger"
+            loading="lazy"
+          />
+          {/* En el celular, las redes van como botón bajo el logo (en computadora, en la columna "Síguenos"). */}
+          {business.social.length > 0 && (
+            <div className="footer__follow">
+              {business.social.map((s) => (
+                <a key={s.url} className="footer__pill" href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.label === 'Instagram' && <InstagramIcon size={20} />}
+                  {s.handle ?? s.label}
+                  {s.handle && <span className="sr-only"> en {s.label}</span>}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
         <nav aria-label="Pie de página">
           <p className="footer__heading">Explora</p>
@@ -27,9 +48,9 @@ export function Footer() {
         <div>
           <p className="footer__heading">Visítanos</p>
           {business.address && <p className="footer__muted">{business.address}</p>}
-          {business.hours && <p className="footer__muted">{business.hours}</p>}
+          {business.hours && <p className="footer__muted">{keepTogether(business.hours)}</p>}
         </div>
-        <div>
+        <div className="footer__social">
           <p className="footer__heading">Síguenos</p>
           {business.social.length ? (
             <ul>
