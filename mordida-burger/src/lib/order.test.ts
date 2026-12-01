@@ -32,26 +32,19 @@ describe('pedido por WhatsApp', () => {
     expect(msg).toContain('Total: $11.50\n\nEntrega: retiro en el local\nPago: transferencia a Banco Pichincha (envío la captura del comprobante).');
   });
 
-  it('incluye dirección, ubicación y el cambio para pagar en efectivo a domicilio', () => {
-    const checkout = {
-      ...emptyCheckout,
-      delivery: 'delivery' as const,
-      address: '  Casa esquinera, portón negro ',
-      location: { lat: -0.9677, lng: -80.7089 },
-      payment: 'cash' as const,
-      cashChoice: 2000,
-    };
+  it('a domicilio avisa que la ubicación va por el chat e indica el cambio en efectivo', () => {
+    const checkout = { ...emptyCheckout, delivery: 'delivery' as const, payment: 'cash' as const, cashChoice: 2000 };
     const msg = buildOrderMessage(lines, totals, { name: '', comments: '', checkout });
-    expect(msg).toContain('Entrega: a domicilio\nDirección: Casa esquinera, portón negro');
-    expect(msg).toContain('Ubicación: https://www.google.com/maps/search/?api=1&query=-0.967700,-80.708900');
+    expect(msg).toContain('Entrega: a domicilio (les envío mi ubicación por este chat).');
     expect(msg).toContain('Pago: efectivo al recibir. Pago con $20.00 (cambio: $8.50).');
+    expect(msg).not.toContain('Dirección');
   });
 
   it('indica efectivo exacto, al retirar o sin monto', () => {
     const base = { ...emptyCheckout, payment: 'cash' as const };
     const msg = (c: typeof base) => buildOrderMessage(lines, totals, { name: '', comments: '', checkout: c });
-    expect(msg({ ...base, delivery: 'delivery', address: 'x', cashChoice: 'exact' })).toContain('Pago: efectivo al recibir, con el monto exacto.');
-    expect(msg({ ...base, delivery: 'delivery', address: 'x' })).toContain('Pago: efectivo al recibir.');
+    expect(msg({ ...base, delivery: 'delivery', cashChoice: 'exact' })).toContain('Pago: efectivo al recibir, con el monto exacto.');
+    expect(msg({ ...base, delivery: 'delivery' })).toContain('Pago: efectivo al recibir.');
     expect(msg({ ...base, delivery: 'pickup', cashChoice: 2000 })).toContain('Pago: efectivo al retirar.');
   });
 

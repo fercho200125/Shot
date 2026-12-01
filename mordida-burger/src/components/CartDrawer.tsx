@@ -164,11 +164,7 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
               {step === 'delivery' ? (
                 <NextButton
                   ready={deliveryReady(checkout)}
-                  hint={
-                    checkout.delivery
-                      ? 'Envía tu ubicación o escribe una dirección para continuar.'
-                      : 'Elige cómo lo recibes para continuar.'
-                  }
+                  hint="Elige cómo lo recibes para continuar."
                   label="Siguiente: pago"
                   onNext={() => setStep('payment')}
                 />
@@ -244,8 +240,9 @@ export function CartDrawer({ open, onClose, onBrowse }: Props) {
               {sent && (
                 <div className="notice" role="status">
                   <p>
-                    Se abrió WhatsApp con tu pedido. El pedido queda confirmado solo cuando {business.name} te responda
-                    por ese medio.
+                    Se abrió WhatsApp con tu pedido.
+                    {checkout.delivery === 'delivery' && <b> No olvides enviar tu ubicación en ese chat.</b>} El pedido
+                    queda confirmado solo cuando {business.name} te responda por ese medio.
                   </p>
                   <button type="button" className="notice__action" onClick={() => dispatch({ type: 'clear' })}>
                     Ya lo envié · vaciar pedido

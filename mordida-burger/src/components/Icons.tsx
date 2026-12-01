@@ -105,13 +105,6 @@ export const CashIcon = (p: IconProps) => (
     <path d="M6 9.5v.01M18 14.5v.01" />
   </Icon>
 );
-export const LocateIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <circle cx="12" cy="12" r="7" />
-    <circle cx="12" cy="12" r="2.6" fill="currentColor" />
-    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-  </Icon>
-);
 export const MenuBookIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13ZM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13V4Z" />

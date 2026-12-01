@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cashSuggestions, deliveryReady, emptyCheckout, mapsUrl, parseMoney, paymentReady } from './checkout';
+import { cashSuggestions, deliveryReady, emptyCheckout, parseMoney, paymentReady } from './checkout';
 
 describe('entrega y pago', () => {
   it('sugiere dos montos redondos mayores que el total', () => {
@@ -17,20 +17,10 @@ describe('entrega y pago', () => {
     expect(parseMoney('veinte')).toBeNull();
   });
 
-  it('arma el enlace de Google Maps', () => {
-    expect(mapsUrl({ lat: -0.9677, lng: -80.7089 })).toBe(
-      'https://www.google.com/maps/search/?api=1&query=-0.967700,-80.708900',
-    );
-  });
-
-  it('a domicilio pide ubicación o dirección', () => {
-    const c = { ...emptyCheckout, delivery: 'delivery' as const };
+  it('basta con elegir retiro o domicilio para seguir', () => {
     expect(deliveryReady(emptyCheckout)).toBe(false);
     expect(deliveryReady({ ...emptyCheckout, delivery: 'pickup' })).toBe(true);
-    expect(deliveryReady(c)).toBe(false);
-    expect(deliveryReady({ ...c, address: '   ' })).toBe(false);
-    expect(deliveryReady({ ...c, address: 'Casa esquinera' })).toBe(true);
-    expect(deliveryReady({ ...c, location: { lat: 0, lng: 0 } })).toBe(true);
+    expect(deliveryReady({ ...emptyCheckout, delivery: 'delivery' })).toBe(true);
   });
 
   it('en efectivo no acepta un monto menor que el total', () => {

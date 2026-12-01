@@ -5,17 +5,9 @@ export type PaymentMethod = 'transfer' | 'cash';
 /** Con cuánto paga en efectivo a domicilio: monto exacto, uno de los billetes sugeridos (centavos) u otro monto. */
 export type CashChoice = 'exact' | 'other' | number;
 
-export interface GeoPoint {
-  lat: number;
-  lng: number;
-  /** Precisión en metros que informa el celular. */
-  accuracy?: number;
-}
-
 export interface Checkout {
+  /** A domicilio no pide dirección: el cliente manda su ubicación por WhatsApp. */
   delivery: DeliveryMethod | null;
-  address: string;
-  location: GeoPoint | null;
   payment: PaymentMethod | null;
   cashChoice: CashChoice | null;
   /** Texto escrito en "Otro", p. ej. "25" o "25,50". */
@@ -24,19 +16,10 @@ export interface Checkout {
 
 export const emptyCheckout: Checkout = {
   delivery: null,
-  address: '',
-  location: null,
   payment: null,
   cashChoice: null,
   cashOther: '',
 };
-
-export const ADDRESS_MAX_LENGTH = 160;
-
-/** Enlace de Google Maps que abre el punto en la app o en el navegador. */
-export function mapsUrl({ lat, lng }: GeoPoint): string {
-  return `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}`;
-}
 
 /** "25", "25.5" o "25,50" → centavos. Vacío o inválido → null. */
 export function parseMoney(text: string): number | null {
@@ -66,11 +49,9 @@ export function cashTooLow(c: Checkout, total: number): boolean {
   return typeof amount === 'number' && amount < total;
 }
 
-/** Paso 1 listo: eligió cómo recibirlo y, si es a domicilio, dio una ubicación o una dirección. */
+/** Paso 1 listo: eligió retiro o domicilio. */
 export function deliveryReady(c: Checkout): boolean {
-  if (c.delivery === 'pickup') return true;
-  if (c.delivery === 'delivery') return Boolean(c.location) || c.address.trim().length > 0;
-  return false;
+  return c.delivery !== null;
 }
 
 /** Paso 2 listo: eligió cómo pagar y, si escribió un monto en efectivo, alcanza para el total. */

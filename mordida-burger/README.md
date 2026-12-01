@@ -48,14 +48,16 @@ cuenta: la confirmación llega desde el local por WhatsApp.
 Después del carrito, el pedido va en tres pasos (`src/components/CheckoutSteps.tsx`, lógica en
 `src/lib/checkout.ts`):
 
-1. **Entrega**: retiro en el local (muestra la dirección del local) o a domicilio. A domicilio pide la
-   ubicación del celular ("Enviar mi ubicación", con permiso del cliente) o una dirección/referencia; con una
-   de las dos ya puede seguir. La ubicación viaja en el mensaje como enlace de Google Maps.
+1. **Entrega**: retiro en el local (muestra la dirección del local) o a domicilio. A domicilio no pide
+   dirección ni GPS: un aviso en verde le recuerda que mande su ubicación por WhatsApp, y el mensaje lo dice.
 2. **Pago**: transferencia (la tarjeta de Banco Pichincha) o efectivo. En efectivo a domicilio pregunta con
    cuánto paga (exacto, dos billetes sugeridos según el total, u otro monto) y calcula el cambio.
 3. **Revisa y envía**: resumen, entrega y pago elegidos (con "Cambiar"), nombre y comentarios.
 
-El mensaje añade, después del total, la entrega, la dirección, la ubicación y la forma de pago.
+Las opciones de entrega y de pago son cuadros separados que laten con un halo, uno y otro, hasta que el
+cliente elige (sin animación si el teléfono tiene activado "reducir movimiento").
+
+El mensaje añade, después del total, la entrega y la forma de pago.
 
 En el carrito, "¿Le sumas algo?" sugiere Coca-Cola 500 ml, Fuze Tea y aros de cebolla (`cartSuggestionIds`
 en `menu.ts`). No sugiere lo que ya está en el pedido, ni bebidas si ya hay una.

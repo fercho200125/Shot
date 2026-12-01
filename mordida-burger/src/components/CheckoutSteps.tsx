@@ -1,7 +1,6 @@
-import { useState, type ReactNode, type RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { business } from '../config';
 import {
-  ADDRESS_MAX_LENGTH,
   cashAmount,
   cashSuggestions,
   cashTooLow,
@@ -12,15 +11,13 @@ import {
 } from '../lib/checkout';
 import { formatPrice } from '../lib/money';
 import { BankTransferCard } from './BankTransferCard';
-import { BankIcon, CashIcon, CheckIcon, HomeIcon, LocateIcon, PinIcon, StoreIcon } from './Icons';
+import { BankIcon, CashIcon, ChatIcon, HomeIcon, PinIcon, StoreIcon } from './Icons';
 import './CheckoutSteps.css';
 
 type Update = (patch: Partial<Checkout>) => void;
 type HeadingRef = RefObject<HTMLHeadingElement | null>;
 
 const STEP_LABELS = ['Entrega', 'Pago', 'Enviar'] as const;
-/** Más de esto (en metros) y avisamos que la ubicación es aproximada. */
-const APPROX_METERS = 150;
 
 /** Barra de progreso, "Paso N de 3" y la pregunta del paso (recibe el foco al cambiar de paso). */
 export function StepIntro({ index, title, headingRef }: { index: 1 | 2 | 3; title: string; headingRef: HeadingRef }) {
@@ -50,18 +47,27 @@ interface Option<T> {
   icon?: ReactNode;
 }
 
-/** Botones de opción única con radios nativos (flechas para moverse, lectores de pantalla). */
+/**
+ * Opción única con radios nativos (flechas para moverse, lectores de pantalla).
+ * `cards`: cuadros separados que laten con un halo, uno y otro, mientras no se elige ninguno.
+ * `chips`: botones pequeños (montos en efectivo).
+ */
 function Segmented<T extends string | number>(props: {
   name: string;
   labelledBy: string;
   value: T | null;
   options: Option<T>[];
   onChange: (value: T) => void;
-  variant?: 'chips';
+  variant: 'cards' | 'chips';
 }) {
   const { name, labelledBy, value, options, onChange, variant } = props;
+  const waiting = variant === 'cards' && value === null;
   return (
-    <div className={`seg${variant ? ` seg--${variant}` : ''}`} role="radiogroup" aria-labelledby={labelledBy}>
+    <div
+      className={`seg seg--${variant}${waiting ? ' is-waiting' : ''}`}
+      role="radiogroup"
+      aria-labelledby={labelledBy}
+    >
       {options.map((o) => (
         <label key={String(o.value)} className="seg__opt">
           <input type="radio" name={name} checked={value === o.value} onChange={() => onChange(o.value)} />
@@ -76,15 +82,9 @@ function Segmented<T extends string | number>(props: {
 }
 
 const DELIVERY_OPTIONS: Option<DeliveryMethod>[] = [
-  {
-    value: 'pickup',
-    label: 'Retiro en el local',
-    icon: <StoreIcon size={18} />,
-  },
-  { value: 'delivery', label: 'A domicilio', icon: <HomeIcon size={18} /> },
+  { value: 'pickup', label: 'Retiro en el local', icon: <StoreIcon size={26} /> },
+  { value: 'delivery', label: 'A domicilio', icon: <HomeIcon size={26} /> },
 ];
-
-type GeoStatus = 'idle' | 'locating' | 'denied' | 'error';
 
 export function DeliveryStep({
   checkout,
@@ -95,37 +95,13 @@ export function DeliveryStep({
   update: Update;
   headingRef: HeadingRef;
 }) {
-  const [geo, setGeo] = useState<GeoStatus>('idle');
-  const canLocate = typeof navigator !== 'undefined' && 'geolocation' in navigator;
-  const locating = geo === 'locating';
-
-  const locate = () => {
-    setGeo('locating');
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        update({
-          location: {
-            lat: coords.latitude,
-            lng: coords.longitude,
-            accuracy: coords.accuracy,
-          },
-        });
-        setGeo('idle');
-      },
-      (err) => setGeo(err.code === err.PERMISSION_DENIED ? 'denied' : 'error'),
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
-    );
-  };
-
-  const accuracy = checkout.location?.accuracy;
-  const approx = accuracy !== undefined && accuracy > APPROX_METERS;
-
   return (
     <>
       <StepIntro index={1} title="¿Cómo lo recibes?" headingRef={headingRef} />
       <Segmented
         name="checkout-delivery"
         labelledBy="checkout-q1"
+        variant="cards"
         value={checkout.delivery}
         options={DELIVERY_OPTIONS}
         onChange={(delivery) => update({ delivery })}
@@ -143,57 +119,17 @@ export function DeliveryStep({
         </div>
       )}
 
+      {/* Sin GPS ni formulario: la ubicación se pide por WhatsApp, que todos saben usar. */}
       {checkout.delivery === 'delivery' && (
-        <>
-          {canLocate &&
-            (checkout.location ? (
-              <div className="locate is-done">
-                <span className="locate__icon">
-                  <CheckIcon size={20} />
-                </span>
-                <span className="locate__text">
-                  <b>Ubicación agregada</b>
-                  <small>
-                    {approx
-                      ? `Aproximada (±${Math.round(accuracy)} m): agrega una referencia`
-                      : 'Va como enlace de Google Maps'}
-                  </small>
-                </span>
-                <button type="button" className="locate__action" onClick={locate} disabled={locating}>
-                  {locating ? 'Buscando…' : 'Cambiar'}
-                  <span className="sr-only"> la ubicación</span>
-                </button>
-              </div>
-            ) : (
-              <button type="button" className="locate" onClick={locate} disabled={locating}>
-                <span className="locate__icon">
-                  <LocateIcon size={20} />
-                </span>
-                <span className="locate__text">
-                  <b>{locating ? 'Buscando tu ubicación…' : 'Enviar mi ubicación'}</b>
-                  <small>
-                    {locating ? 'Acepta el permiso si el celular te lo pide' : 'Toca y el celular te pide permiso'}
-                  </small>
-                </span>
-              </button>
-            ))}
-          {(geo === 'denied' || geo === 'error') && (
-            <p className="checkout__error" role="alert">
-              {geo === 'denied'
-                ? 'Tu celular no dio acceso a la ubicación. Actívala en los ajustes o escribe tu dirección.'
-                : 'No pudimos obtener tu ubicación. Intenta de nuevo o escribe tu dirección.'}
-            </p>
-          )}
-          <input
-            className="field checkout__address"
-            aria-label="Dirección o referencia"
-            placeholder="Dirección o referencia"
-            autoComplete="street-address"
-            maxLength={ADDRESS_MAX_LENGTH}
-            value={checkout.address}
-            onChange={(e) => update({ address: e.target.value })}
-          />
-        </>
+        <div className="place place--whatsapp">
+          <span className="place__icon">
+            <ChatIcon size={18} />
+          </span>
+          <div>
+            <b>Tu ubicación, por WhatsApp</b>
+            <small>Cuando envíes el pedido, mándanos tu ubicación en el mismo chat.</small>
+          </div>
+        </div>
       )}
     </>
   );
@@ -210,11 +146,11 @@ export function PaymentStep(props: { checkout: Checkout; update: Update; total: 
           {
             value: 'transfer' as const,
             label: 'Transferencia',
-            icon: <BankIcon size={18} />,
+            icon: <BankIcon size={26} />,
           },
         ]
       : []),
-    { value: 'cash', label: 'Efectivo', icon: <CashIcon size={18} /> },
+    { value: 'cash', label: 'Efectivo', icon: <CashIcon size={26} /> },
   ];
   const cashOptions: Option<CashChoice>[] = [
     { value: 'exact', label: 'Exacto' },
@@ -233,6 +169,7 @@ export function PaymentStep(props: { checkout: Checkout; update: Update; total: 
       <Segmented
         name="checkout-payment"
         labelledBy="checkout-q2"
+        variant="cards"
         value={checkout.payment}
         options={options}
         onChange={(payment) => update({ payment })}
@@ -293,9 +230,7 @@ export function CheckoutRecap(props: {
   const pickup = checkout.delivery === 'pickup';
   const amount = cashAmount(checkout);
 
-  const deliveryDetail = pickup
-    ? business.address
-    : [checkout.location && 'Ubicación agregada', checkout.address.trim()].filter(Boolean).join(' · ');
+  const deliveryDetail = pickup ? business.address : 'Envías tu ubicación por WhatsApp';
 
   let payTitle = 'Transferencia';
   let payDetail = business.transfer ? `${business.transfer.bank} · ${business.transfer.number}` : '';

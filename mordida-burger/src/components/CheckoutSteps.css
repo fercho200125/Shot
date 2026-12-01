@@ -55,23 +55,15 @@
   color: var(--text-faint);
 }
 
-.checkout__address {
-  margin-top: 8px;
-}
-
 .checkout .transfer {
   margin: 12px 0 8px;
 }
 
-/* Opciones (radios nativos con forma de botón) */
+/* Opciones (radios nativos). Cuadros separados, uno por opción. */
 .seg {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
-  border-radius: 16px;
-  background: rgb(18 10 23 / 0.45);
-  border: 1px solid var(--line);
+  gap: 10px;
 }
 
 .seg__opt {
@@ -90,50 +82,99 @@
 
 .seg__opt span {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 46px;
-  padding: 0 6px;
-  border-radius: 12px;
-  font: 700 14.5px/1.1 var(--font-display);
+  gap: 8px;
+  height: 100%;
+  min-height: 88px;
+  padding: 12px 8px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line-strong);
+  background: rgb(255 250 230 / 0.05);
+  font: 700 15px/1.15 var(--font-display);
   text-align: center;
-  color: var(--text-muted);
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  color: var(--cream);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.seg__opt span svg {
+  color: var(--violet-200);
+  transition: color 0.2s;
 }
 
 .seg__opt input:checked + span {
+  border-color: var(--cream);
   background: var(--cream);
   color: var(--violet);
-  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.6);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.7);
+}
+
+.seg__opt input:checked + span svg {
+  color: var(--violet);
+}
+
+/* Con una ya elegida, la otra queda en segundo plano */
+.seg--cards:has(input:checked) .seg__opt input:not(:checked) + span {
+  color: var(--text-muted);
 }
 
 .seg__opt input:focus-visible + span {
   outline: 2px solid var(--violet-200);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
+/* Mientras no se elige nada, los cuadros laten con un halo, primero uno y luego el otro */
+.seg.is-waiting .seg__opt span {
+  animation: seg-halo 2.4s ease-in-out infinite;
+}
+
+.seg.is-waiting .seg__opt:nth-child(2) span {
+  animation-delay: 1.2s;
+}
+
+@keyframes seg-halo {
+  0%,
+  50%,
+  100% {
+    border-color: var(--line-strong);
+    box-shadow: 0 0 0 0 rgb(217 196 236 / 0);
+  }
+
+  25% {
+    border-color: var(--violet-200);
+    box-shadow:
+      0 0 0 5px rgb(217 196 236 / 0.22),
+      0 0 26px 2px rgb(180 138 214 / 0.5);
+  }
+}
+
+/* Montos en efectivo: botones pequeños en una fila */
 .seg--chips {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 6px;
   margin-top: 10px;
-  padding: 0;
-  border: 0;
-  background: none;
 }
 
 .seg--chips .seg__opt span {
+  flex-direction: row;
   min-height: 42px;
+  padding: 0 6px;
   border-radius: 12px;
-  border: 1px solid var(--line-strong);
+  border-width: 1px;
+  background: none;
   font-size: 14px;
-  color: var(--cream);
 }
 
 .seg--chips .seg__opt input:checked + span {
-  background: var(--violet-200);
   border-color: var(--violet-200);
+  background: var(--violet-200);
   color: var(--violet);
   box-shadow: none;
+}
+
+.seg--chips:has(input:checked) .seg__opt input:not(:checked) + span {
+  color: var(--cream);
 }
 
 /* Retiro en el local */
@@ -174,84 +215,15 @@
   color: var(--text-muted);
 }
 
-/* Ubicación por GPS */
-.locate {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  margin-top: 10px;
-  padding: 11px 14px;
-  border-radius: 14px;
-  border: 1.5px dashed rgb(217 196 236 / 0.55);
-  background: rgb(217 196 236 / 0.08);
-  text-align: left;
-  color: var(--cream);
-}
-
-button.locate:disabled {
-  cursor: progress;
-}
-
-.locate__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--violet-200);
-  color: var(--violet);
-}
-
-button.locate:disabled .locate__icon {
-  animation: locate-pulse 1.1s ease-in-out infinite;
-}
-
-@keyframes locate-pulse {
-  50% {
-    transform: scale(0.88);
-    opacity: 0.7;
-  }
-}
-
-.locate__text {
-  min-width: 0;
-}
-
-.locate__text b {
-  display: block;
-  font: 700 15px/1.2 var(--font-display);
-}
-
-.locate__text small {
-  display: block;
-  margin-top: 2px;
-  font-size: 12.5px;
-  line-height: 1.3;
-  color: var(--text-muted);
-}
-
-.locate.is-done {
-  border-style: solid;
+/* A domicilio: la ubicación se manda por WhatsApp (resaltado en verde) */
+.place--whatsapp {
   border-color: rgb(126 226 168 / 0.5);
   background: rgb(126 226 168 / 0.1);
 }
 
-.locate.is-done .locate__icon {
+.place--whatsapp .place__icon {
   background: var(--status-open);
   color: #0d3b22;
-}
-
-.locate__action {
-  flex: none;
-  min-height: 40px;
-  margin-left: auto;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--violet-200);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* Efectivo */
@@ -330,7 +302,8 @@ button.locate:disabled .locate__icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button.locate:disabled .locate__icon {
+  .seg.is-waiting .seg__opt span {
     animation: none;
+    border-color: var(--violet-200);
   }
 }

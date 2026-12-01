@@ -1,6 +1,6 @@
 import { business } from '../config';
 import type { CartTotals, ResolvedLine } from './cart';
-import { cashAmount, mapsUrl, type Checkout } from './checkout';
+import { cashAmount, type Checkout } from './checkout';
 import { formatPrice } from './money';
 
 export interface OrderDetails {
@@ -14,12 +14,7 @@ export interface OrderDetails {
 export function checkoutLines(c: Checkout, total: number): string[] {
   const out: string[] = [];
   if (c.delivery === 'pickup') out.push('Entrega: retiro en el local');
-  if (c.delivery === 'delivery') {
-    out.push('Entrega: a domicilio');
-    const address = c.address.trim();
-    if (address) out.push(`Dirección: ${address}`);
-    if (c.location) out.push(`Ubicación: ${mapsUrl(c.location)}`);
-  }
+  if (c.delivery === 'delivery') out.push('Entrega: a domicilio (les envío mi ubicación por este chat).');
   if (c.payment === 'transfer' && business.transfer) {
     out.push(`Pago: transferencia a ${business.transfer.bank} (envío la captura del comprobante).`);
   }
